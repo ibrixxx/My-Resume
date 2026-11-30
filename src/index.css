@@ -224,6 +224,10 @@ main {
   letter-spacing: -0.01em;
 }
 
+.about .btn {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 /* ---------- Work ---------- */
 
 .shot {
