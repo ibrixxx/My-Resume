@@ -1,19 +1,755 @@
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Open+Sans:wght@700&display=swap');
+:root {
+  --paper: #f3f5fa;
+  --white: #fff;
+  --ink: #0b1a4a;
+  --cobalt: #1e3ae6;
+  --sun: #ffcb1f;
+  --line: rgb(11 26 74 / 0.14);
+  --pad: clamp(1rem, 4vw, 3.5rem);
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
-  padding: 0;
-  font-family: 'Open Sans', sans-serif;
+  /* cobalt, so the hero colour shows when the page rubber-bands at the top */
+  background: var(--cobalt);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Bricolage Grotesque", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+  margin: 0;
 }
 
-.responsive-headline {
-    font-family: 'Open Sans', sans-serif !important;
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: var(--sun);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.section {
+  padding: clamp(5rem, 12vw, 10rem) var(--pad);
+}
+
+.h2 {
+  font-size: clamp(2.75rem, 8vw, 7rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem var(--pad);
+  font-weight: 600;
+  /* white + difference: yellow on the cobalt hero, dark on the light sections */
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.nav ul {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  margin-left: auto;
+}
+
+.nav a {
+  display: block;
+  padding: 0.4rem 0;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.nav :focus-visible {
+  outline-color: #fff;
+}
+
+/* On a phone the fixed nav sits on top of the text, so it scrolls away with the hero. */
+@media (max-width: 50rem) {
+  .nav {
+    position: absolute;
+  }
+}
+
+@media (max-width: 30rem) {
+  .nav .nav__brand {
+    display: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 30rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(1rem, 4vh, 2.5rem);
+  padding: 5rem var(--pad) clamp(1.25rem, 4vh, 3rem);
+  background: var(--cobalt);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__intro,
+.hero__name {
+  position: relative;
+}
+
+.hero__intro {
+  max-width: 22ch;
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.hero__name {
+  margin-left: -0.04em;
+  font-size: min(24.5vw, 33svh);
+  font-weight: 800;
+  font-stretch: 100%;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  transform-origin: 0 100%;
+}
+
+.hero__name span {
+  display: block;
+}
+
+/* ---------- Main sheet (slides over the sticky hero) ---------- */
+
+main {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  border-radius: 28px 28px 0 0;
+  overflow: clip;
+}
+
+/* ---------- About ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.about__photo {
+  aspect-ratio: 4 / 5;
+  max-width: 26rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.about__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about__bio {
+  max-width: 32ch;
+  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Work ---------- */
+
+.shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.shot:hover img {
+  transform: scale(1.03);
+}
+
+.project__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.project__title {
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.project__desc {
+  max-width: 46ch;
+}
+
+.project__tech {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: auto;
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.card {
+  margin-bottom: clamp(1.5rem, 6vh, 4rem);
+}
+
+.card__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding: clamp(1rem, 2.2vw, 2rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  transform-origin: 50% 0;
+}
+
+.card .shot {
+  order: 1;
+}
+
+.card .project__text {
+  padding: clamp(0rem, 1vw, 1rem) 0 clamp(0rem, 1vw, 1rem) clamp(0rem, 1vw, 1rem);
+}
+
+.card .project__title {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+/* The deck only works when a whole card fits in the window. */
+@media (min-width: 50rem) and (min-height: 38rem) {
+  .card {
+    position: sticky;
+    top: calc(4.5rem + var(--i) * 0.9rem);
+  }
+}
+
+.more__head {
+  margin: clamp(4rem, 10vw, 8rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.tile {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.tile:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.tile .shot {
+  aspect-ratio: 4 / 3;
+}
+
+.tile .shot img {
+  object-position: left center;
+}
+
+.tile .project__text {
+  flex: 1;
+}
+
+.tile .project__title {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+}
+
+/* ---------- Experience ---------- */
+
+.xp {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.xp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(1rem, 6vw, 6rem);
+}
+
+.xp .h2 {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+}
+
+.xp__sub {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgb(243 245 250 / 0.6);
+}
+
+.timeline + .xp__sub {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  inset: 0.25rem auto 0.25rem 0;
+  width: 3px;
+  border-radius: 3px;
+  background: rgb(243 245 250 / 0.16);
+}
+
+.timeline::after {
+  background: var(--sun);
+  transform-origin: top;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.job img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--white);
+}
+
+.job__name {
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.job__role {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin: 0.4rem 0 0.8rem;
+  font-weight: 600;
+  color: var(--sun);
+}
+
+.job__role span {
+  font-weight: 400;
+  color: rgb(243 245 250 / 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+.job__desc {
+  max-width: 62ch;
+  color: rgb(243 245 250 / 0.82);
+}
+
+/* ---------- Tools ---------- */
+
+.tools {
+  background: var(--cobalt);
+  color: var(--paper);
+  overflow: clip;
+}
+
+.tools__head {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+}
+
+/* Without motion the list wraps, so every tool stays readable. */
+.tools__row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.55em;
+}
+
+/* The second copy only exists to make the moving loop seamless. */
+.tools__row ul[aria-hidden] {
+  display: none;
+}
+
+.tools__row {
+  font-size: clamp(2.4rem, 7.5vw, 6.5rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.tools__row + .tools__row {
+  color: var(--sun);
+}
+
+/* ---------- Contact + footer ---------- */
+
+.contact__lead {
+  margin-bottom: 1rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+}
+
+.contact__mail {
+  display: inline-block;
+  font-size: clamp(1.7rem, 7.4vw, 7rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  color: var(--cobalt);
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.contact__mail:hover {
+  text-decoration-color: currentColor;
+}
+
+.contact__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem clamp(2rem, 8vw, 7rem);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.contact__details dt {
+  font-size: 0.95rem;
+  color: rgb(11 26 74 / 0.65);
+}
+
+.contact__details dd {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.contact__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.footer {
+  padding: 1.5rem var(--pad);
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 50rem) {
+  .about,
+  .xp__grid,
+  .card__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xp .h2 {
+    position: static;
+  }
+
+  .card .shot {
+    order: 0;
+  }
+
+  .card .project__text {
+    padding: 0 0.25rem 0.5rem;
+  }
+
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile,
+  .tile:nth-child(-n + 2) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Motion ----------
+   Every keyframe only sets the "from" or the "to" side. A browser that skips
+   these rules (reduced motion, or no scroll-timeline support) shows the
+   finished layout. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__name span {
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .hero__name span + span {
+    animation-delay: 0.12s;
+  }
+
+  .hero__intro {
+    animation: fade 0.7s 0.55s ease-out backwards;
+  }
+
+  /* Tool rows move by themselves. Tools.jsx speeds them up while the page scrolls. */
+  .tools {
+    padding-inline: 0;
+  }
+
+  .tools__head {
+    padding-inline: var(--pad);
+  }
+
+  .tools__row {
+    display: flex;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+  }
+
+  .tools__row + .tools__row {
+    animation-direction: reverse;
+  }
+
+  .tools__row ul,
+  .tools__row ul[aria-hidden] {
+    display: flex;
+    flex-wrap: nowrap;
+    padding-right: 0.55em;
+    white-space: nowrap;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(60%);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(-30% -5% -30% -5%);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* The name squeezes and sinks while the page sheet covers the hero. */
+    .hero__name {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+
+    @keyframes hero-out {
+      to {
+        font-stretch: 75%;
+        opacity: 0.3;
+        transform: translateY(10vh);
+      }
+    }
+
+    .about__photo img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes drift {
+      from {
+        transform: scale(1.16) translateY(-6%);
+      }
+      to {
+        transform: scale(1.16) translateY(6%);
+      }
+    }
+
+    /* Each card shrinks back while the next card slides over it. */
+    @media (min-width: 50rem) and (min-height: 38rem) {
+      .stack {
+        view-timeline-name: --stack;
+      }
+
+      .card:not(:last-child) .card__inner {
+        animation: tuck linear both;
+        animation-timeline: --stack;
+        animation-range: exit-crossing calc(var(--i) / var(--n) * 100%)
+          exit-crossing calc((var(--i) + 1) / var(--n) * 100%);
+      }
+    }
+
+    @keyframes tuck {
+      to {
+        transform: scale(0.93);
+        filter: brightness(0.9);
+      }
+    }
+
+    .tile .shot {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    @keyframes unveil {
+      from {
+        clip-path: inset(22% 9% 0 9% round 14px);
+        transform: translateY(3rem);
+      }
+      to {
+        clip-path: inset(0 0 0 0 round 14px);
+      }
+    }
+
+    /* The yellow line tip stays at 60% of the window height. */
+    .timeline::after {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover calc(100% - 60vh);
+    }
+
+    @keyframes draw {
+      from {
+        transform: scaleY(0);
+      }
+    }
+
+    .job {
+      animation: dim linear both;
+      animation-timeline: view();
+      animation-range: cover 15vh cover 40vh;
+    }
+
+
+    @keyframes dim {
+      from {
+        opacity: 0.22;
+      }
+    }
+  }
 }

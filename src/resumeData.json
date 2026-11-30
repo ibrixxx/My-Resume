@@ -1,0 +1,211 @@
+{
+  "main": {
+    "name": "Ibrahim Mešan",
+    "occupation": "Full-stack developer",
+    "description": "Building cool apps",
+    "image": "profilePhoto.webp",
+    "bio": "I am a software engineer specializing in mobile and web development. I have expertise in building robust mobile apps and enhancing digital platforms using React Native, Next.js, and Node.js. I am passionate about creating amazing UI interfaces and exceptional user experiences, dedicated to delivering high-quality software solutions.",
+    "contactmessage": "Feel free to get in touch with me",
+    "email": "ibrahinmesan@gmail.com",
+    "phone": "+387 61271003",
+    "address": {
+      "street": "Armije RBiH",
+      "city": "Sarajevo",
+      "state": "Bosnia",
+      "zip": "71000"
+    },
+    "resumedownload": "/Ibrahim-Mesan-Portfolio.pdf",
+    "social": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCJP5yHJdgWKu3Z27dXM6GeA"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ibrahim-me%C5%A1an-66b787173/"
+      },
+      {
+        "name": "Twitter",
+        "url": "https://twitter.com/ibrohimovic10"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/ibrixxx"
+      }
+    ],
+    "website": "https://ibrahimmesan.vercel.app"
+  },
+  "resume": {
+    "education": [
+      {
+        "school": "University of Sarajevo",
+        "degree": "Information Technology",
+        "image": "unsa.jpg",
+        "graduated": "Graduated September 2021",
+        "description": "Faculty of Science. Final project: 3D Chess in Unity."
+      }
+    ],
+    "work": [
+      {
+        "company": "Artco Group",
+        "title": "Full-Stack Software Developer",
+        "image": "artco.jpeg",
+        "years": "Apr 2025 - Present",
+        "description": "Building an internal CRM for business clients, document workflows and automation. Integrated OCR and SharePoint document systems with a React and Vite front end and an Express back end. Migrated legacy tools and improved performance and usability."
+      },
+      {
+        "company": "Gridlock Crypto Wallet",
+        "title": "Full-Stack Software Developer",
+        "image": "gridlock.webp",
+        "years": "Jan 2023 - Jun 2024",
+        "description": "Led development of a mobile MPC (Multi-Party Computation) crypto wallet. Integrated secure payment flows, redesigned the mobile UI, managed Rust module support and shipped the app to the App Store and Google Play. Also built the company website and blog in Next.js with an Express.js back end."
+      },
+      {
+        "company": "misija",
+        "title": "Software Developer",
+        "image": "misija.png",
+        "years": "Oct 2021 - Jan 2023",
+        "description": "Built and launched multiple React Native apps, including news readers, scooter rentals, fleet trackers and loyalty systems. Handled native module development, back-end API integrations with Adonis.js and PostgreSQL, QA and store deployments."
+      },
+      {
+        "company": "University Tele-Informatic Centre UTIC, University of Sarajevo",
+        "title": "Software Developer Intern",
+        "image": "utic.jpg",
+        "years": "Jun 2021 - Sep 2021",
+        "description": "Built a mobile app in React Native for the eUNSA platform that helps students of the University of Sarajevo track their progress. Designed the student-facing UI and connected it to Spring Boot back-end services."
+      }
+    ],
+    "skills": [
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Next.js",
+      "React",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "PostgreSQL",
+      "Firebase",
+      "MongoDB",
+      "Zustand",
+      "TanStack Query",
+      "Redux",
+      "RevenueCat",
+      "Swift",
+      "Kotlin",
+      "Rust",
+      "Python",
+      "C++",
+      "Docker",
+      "AWS",
+      "Vercel",
+      "GitHub Actions"
+    ]
+  },
+  "portfolio": {
+    "projects": [
+      {
+        "title": "MeetingsAI",
+        "description": "Personal AI meeting assistant. Summarize recordings, transcribe, translate and chat with on-device AI for privacy or cloud AI for performance.",
+        "technologies": [
+          "Expo",
+          "Next.js",
+          "FastAPI",
+          "On-device AI"
+        ],
+        "image": "meet.webp",
+        "url": "https://www.meetingsai.app/"
+      },
+      {
+        "title": "FLEXTREME AI Coach",
+        "description": "AI fitness coach for training and nutrition. Coach X builds your training and meal plans, reads meals from a photo and adjusts the plan every day.",
+        "technologies": [
+          "Next.js",
+          "OpenAI",
+          "Polar"
+        ],
+        "image": "flextreme-app.webp",
+        "url": "https://flextreme.app/"
+      },
+      {
+        "title": "AB Rent a Car",
+        "description": "Rent a car platform, with car fleet management features, emails and notifications integration, client contract doc generation, multi language support and more.",
+        "technologies": [
+          "Next.js",
+          "Supabase",
+          "Sanity",
+          "Tailwind CSS"
+        ],
+        "image": "33.webp",
+        "url": "https://www.abrentcars.com/"
+      },
+      {
+        "title": "FLEXTREME Shop",
+        "description": "Gym equipment e-com store with functionality such as PayPal integration, discount code usage, email integration, user sign-up, special discount calculations depending on items in the cart and other standard e-com store features.",
+        "technologies": [
+          "Next.js",
+          "Supabase",
+          "Zustand",
+          "PayPal"
+        ],
+        "image": "22.webp",
+        "url": "https://www.flextremeshop.com/"
+      },
+      {
+        "title": "AB Dashboard",
+        "description": "A fleet management and analytics dashboard with notifications on new reservation integration. Fully functioning Android, iOS and Web app built with a single same codebase for all 3 platforms.",
+        "technologies": [
+          "Expo",
+          "Expo Notifications",
+          "Supabase"
+        ],
+        "image": "1.webp",
+        "url": "https://admin.abrentcars.com/"
+      },
+      {
+        "title": "FLEXTREME Coaching",
+        "description": "Online coaching platform for gym coaches and their clients to track progress, follow the program and see real data. It comes with integrated online payments for clients who prefer only online coaching.",
+        "technologies": [
+          "Next.js",
+          "Supabase",
+          "Lemonsqueezy"
+        ],
+        "image": "flexccc.webp",
+        "url": "https://coaching.flextremeshop.com/"
+      },
+      {
+        "title": "FLEXTREME Store Dashboard",
+        "description": "E-commerce store management and analytics dashboard where the owner can manage his store inventory, orders, products, shipping and more. Also view revenue, user and const/profit data in different chats.",
+        "technologies": [
+          "Next.js",
+          "Supabase",
+          "Tailwind CSS"
+        ],
+        "image": "4.webp",
+        "url": "https://admin.flextremeshop.com/"
+      },
+      {
+        "title": "Sticker Tracker",
+        "description": "A mobile application for tracking and managing PANINI WC sticker collections.",
+        "technologies": [
+          "React Native",
+          "Firebase",
+          "Redux"
+        ],
+        "image": "stick.webp",
+        "url": "https://apps.apple.com/us/app/sticker-tracker/id6443738825"
+      },
+      {
+        "title": "Racing Number Club",
+        "description": "NFT minting platform for a unique 99 racing numbers NFTs.",
+        "technologies": [
+          "Next.js",
+          "Ethers",
+          "ThirdWeb"
+        ],
+        "image": "rnc.webp",
+        "url": "https://racing-number-club.vercel.app/nft/mint"
+      }
+    ]
+  }
+}
