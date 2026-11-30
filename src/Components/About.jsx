@@ -14,6 +14,9 @@ const About = ({ data }) => (
       <div>
         <h2 className="h2">About me</h2>
         <p className="about__bio">{data.bio}</p>
+        <a className="btn" href={data.resumedownload} download>
+          Download CV (PDF)
+        </a>
       </div>
     </div>
   </section>
