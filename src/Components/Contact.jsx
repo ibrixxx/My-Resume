@@ -1,139 +1,49 @@
-import React, { useState } from "react";
+import React from "react";
 
-const Contact = ({ data }) => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
+const Contact = ({ data }) => (
+  <section id="contact" className="section contact">
+    <div className="wrap">
+      <h2 className="contact__lead">{data.contactmessage}</h2>
+      <a className="contact__mail" href={`mailto:${data.email}`}>
+        {data.email}
+      </a>
 
-  if (data) {
-    var contactName = data.name;
-    var city = data.address.city;
-    var state = data.address.state;
-    var zip = data.address.zip;
-    var phone = data.phone;
-    var contactEmail = data.email;
-    var contactMessage = data.contactmessage;
-  }
-
-  const submitForm = () => {
-    window.open(
-      `mailto:${contactEmail}?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(name)} (${encodeURIComponent(
-        email
-      )}): ${encodeURIComponent(message)}`
-    );
-  };
-
-  return (
-    <section id="contact">
-      <div className="row section-head">
-        <div className="two columns header-col">
-          <h1>
-            <span>Get In Touch.</span>
-          </h1>
+      <dl className="contact__details">
+        <div>
+          <dt>Phone</dt>
+          <dd>
+            <a href={`tel:${data.phone.replace(/\s/g, "")}`}>{data.phone}</a>
+          </dd>
         </div>
-
-        <div className="ten columns">
-          <p className="lead">{contactMessage}</p>
+        <div>
+          <dt>Location</dt>
+          <dd>
+            {data.address.city}, {data.address.state}
+          </dd>
         </div>
-      </div>
-
-      <div className="row">
-        <div className="eight columns">
-          <form onSubmit={submitForm}>
-            <fieldset>
-              <div>
-                <label htmlFor="contactName">
-                  Name <span className="required">*</span>
-                </label>
-                <input
-                  type="text"
-                  defaultValue=""
-                  value={name}
-                  size="35"
-                  id="contactName"
-                  name="contactName"
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contactEmail">
-                  Email <span className="required">*</span>
-                </label>
-                <input
-                  type="text"
-                  defaultValue=""
-                  value={email}
-                  size="35"
-                  id="contactEmail"
-                  name="contactEmail"
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contactSubject">Subject</label>
-                <input
-                  type="text"
-                  defaultValue=""
-                  value={subject}
-                  size="35"
-                  id="contactSubject"
-                  name="contactSubject"
-                  onChange={(e) => setSubject(e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contactMessage">
-                  Message <span className="required">*</span>
-                </label>
-                <textarea
-                  cols="50"
-                  rows="15"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  id="contactMessage"
-                  name="contactMessage"
-                  />
-              </div>
-
-              <div>
-                <button onClick={submitForm} type="submit" className="submit">
-                  Submit
-                </button>
-              </div>
-            </fieldset>
-          </form>
-
-          <div id="message-warning"> Error boy</div>
-          <div id="message-success">
-            <i className="fa fa-check"></i>Your message was sent, thank you!
-            <br />
-          </div>
+        <div>
+          <dt>Portfolio</dt>
+          <dd>
+            <a href={data.resumedownload} download>
+              Download PDF
+            </a>
+          </dd>
         </div>
-
-        <aside className="four columns footer-widgets">
-          <div className="widget widget_contact">
-            <h4>Address and Phone</h4>
-            <p className="address">
-              {contactName}
-              <br />
-              {contactEmail}
-              <br />
-              <br />
-              {city}, {state} {zip}
-              <br />
-              <span>{phone}</span>
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
-  );
-};
+        <div>
+          <dt>Elsewhere</dt>
+          <dd>
+            <ul className="contact__social">
+              {data.social.map((network) => (
+                <li key={network.name}>
+                  <a href={network.url}>{network.name}</a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+);
 
 export default Contact;

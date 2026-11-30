@@ -1,48 +1,22 @@
 import React from "react";
 
-const About = ({ data }) => {
-  if (data) {
-    var name = data.name;
-    var profilepic = "images/" + data.image;
-    var bio = data.bio;
-    var city = data.address.city;
-    var state = data.address.state;
-    var zip = data.address.zip;
-    var phone = data.phone;
-    var email = data.email;
-  }
-
-  return (
-    <section id="about">
-      <div className="row">
-        <div className="three columns">
-          <img
-            className="profile-pic"
-            src={profilepic}
-            alt="Ibrahim's Profile Pic"
-          />
-        </div>
-        <div className="six columns main-col">
-          <h2>About Me</h2>
-          <p>{bio}</p>
-        </div>
-        <div className="three columns">
-          <h2>Contact Details</h2>
-          <p className="address">
-            <span>{name}</span>
-            <br />
-            <span>
-                  {city} {state}, {zip}
-                </span>
-            <br />
-            <span>{phone}</span>
-            <br />
-            <span>{email}</span>
-          </p>
-        </div>
+const About = ({ data }) => (
+  <section id="about" className="section">
+    <div className="wrap about">
+      <div className="about__photo">
+        <img
+          src={`/images/${data.image}`}
+          alt={`Portrait of ${data.name}`}
+          width="720"
+          height="720"
+        />
       </div>
-    </section>
-  );
-};
+      <div>
+        <h2 className="h2">About me</h2>
+        <p className="about__bio">{data.bio}</p>
+      </div>
+    </div>
+  </section>
+);
 
 export default About;
